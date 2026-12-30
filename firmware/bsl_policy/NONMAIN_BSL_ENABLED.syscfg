@@ -1,0 +1,42 @@
+/**
+ * Offline policy template for MSPM0G3507SPTR / LQFP-48(PT).
+ * SDK 2.11.00.07, SysConfig 1.28.x. Not generated or programmed yet.
+ * This is a factory-default policy template, not a readback of this board.
+ * Do not attach it to a robot project or program NONMAIN without separate review.
+ */
+//@cliArgs --device "MSPM0G350X" --package "LQFP-48(PT)" --part "Default"
+//@v2CliArgs --device "MSPM0G3507" --package "LQFP-48(PT)"
+
+const NONMAIN = scripting.addModule("/ti/driverlib/NONMAIN");
+
+// Needed by the configurator to generate an offline review candidate.
+// This acknowledgement does not authorize a hardware NONMAIN update.
+NONMAIN.nonmainWarning = true;
+
+NONMAIN.bslMode = true;
+NONMAIN.fastBootMode = false;
+NONMAIN.bslInvokePinCheck = true;
+// On G3507 the official default is PA18 / PINCM40, active HIGH.
+// Do not assign the hidden custom-pin level (whose unused default is LOW).
+NONMAIN.bslDefaultInvokePin = true;
+
+// The ROM BSL instance is UART0 (read-only), initial baud is fixed at 9600.
+// MSPM0G3507 has no configurable initial-baud field in this SDK.
+NONMAIN.uartTXPin = "PA10";
+NONMAIN.uartRXPin = "PA11";
+NONMAIN.bslAltConfig = false;
+NONMAIN.bslFlashPluginEnable = false;
+NONMAIN.bslSecurityConfig = "ignoreAlert";
+
+// Development defaults: retain recovery paths and introduce no write lock.
+NONMAIN.swdEnable = true;
+NONMAIN.debugAccessEnable = "enabled";
+NONMAIN.frMode = "enabled";
+NONMAIN.meMode = "enabled";
+NONMAIN.staticWriteProtectionMainLow = 0xFFFFFFFF;
+NONMAIN.staticWriteProtectionMainHigh = 0xFFFFFFFF;
+NONMAIN.staticWriteProtectionNonMain = false;
+
+// No password fields, derived CRCs or raw NONMAIN words are assigned here.
+// Full code generation still emits default password values; it cannot preserve
+// unknown on-chip passwords automatically. See README before generating.

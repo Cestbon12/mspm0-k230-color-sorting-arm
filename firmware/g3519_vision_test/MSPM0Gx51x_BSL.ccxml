@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<configurations XML_version="1.2" id="configurations_0">
+  <configuration XML_version="1.2" id="configuration_0">
+    <instance XML_version="1.2" desc="Bootloader Programmer" href="connections/Serial_Connection.xml" id="Bootloader Programmer" xml="Serial_Connection.xml" xmlpath="connections"/>
+    <connection XML_version="1.2" desc="Bootloader Programmer" id="Bootloader Programmer">
+      <instance XML_version="1.2" href="drivers/serial_mspsl_bootloader.xml" id="drivers" xml="serial_mspsl_bootloader.xml" xmlpath="drivers"/>
+      <platform XML_version="1.2" id="platform_0">
+        <instance XML_version="1.2" desc="MSPM0Gx51x(Bootloader)" href="devices/MSPM0Gx51x_BL.xml" id="MSPM0Gx51x(Bootloader)" xml="MSPM0Gx51x_BL.xml" xmlpath="devices"/>
+        <device HW_revision="1" XML_version="1.2" id="MSPM0Gx51x(Bootloader)" description="MSPM0Gx51x(Bootloader)" partnum="MSPM0Gx51x(Bootloader)"/>
+      </platform>
+    </connection>
+  </configuration>
+</configurations>

@@ -1,0 +1,31 @@
+/**
+ * @cliArgs --device "MSPM0G351X" --part "Default" --package "LQFP-48(PT)"
+ * @v2CliArgs --device "MSPM0G3519" --package "LQFP-48(PT)"
+ */
+const sys = scripting.addModule("/ti/driverlib/SYSCTL");
+sys.forceDefaultClkConfig = true;
+
+const gpio = scripting.addModule("/ti/driverlib/GPIO", {}, false);
+const oled = gpio.addInstance();
+oled.$name = "OLED";
+oled.port = "PORTA";
+oled.associatedPins.create(5);
+for (const [index, [name, pin]] of [
+    ["RST", 24], ["CS", 27], ["DC", 17], ["MOSI", 21], ["CLK", 22],
+].entries()) {
+    const signal = oled.associatedPins[index];
+    signal.$name = name;
+    signal.assignedPin = String(pin);
+    signal.pin.$assign = "PA" + pin;
+    signal.direction = "OUTPUT";
+    signal.initialValue = name === "CS" ? "SET" : "CLEARED";
+}
+
+const uart = scripting.addModule("/ti/driverlib/UART", {}, false);
+const camera = uart.addInstance();
+camera.$name = "CAMERA";
+camera.targetBaudRate = 115200;
+camera.enabledInterrupts = ["RX"];
+camera.peripheral.$assign = "UART3";
+camera.peripheral.rxPin.$assign = "PA25";
+camera.peripheral.txPin.$assign = "PA26"; // The adapter leaves the UART transmitter disabled.

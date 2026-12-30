@@ -1,0 +1,20 @@
+{
+  "firmware": "BASE_PWM_TEST v1",
+  "firmware_sha256": "15de4814fdad1ad7f9f9427e74ae94b8e738b95eca9f615bd5f03d597300b11f",
+  "port": "COM5",
+  "program_requested": true,
+  "image": {
+    "data_bytes": 8936,
+    "first": "0x0",
+    "last": "0x22e7",
+    "initial_sp": "0x20200840",
+    "reset_vector": "0x1ddd",
+    "main_flash_only": true
+  },
+  "verified": false,
+  "application_started": false,
+  "main_erased": false,
+  "confirmed_written_bytes": 0,
+  "pwm_commands_sent": false,
+  "error": "No BSL ACK. No password or erase command sent."
+}

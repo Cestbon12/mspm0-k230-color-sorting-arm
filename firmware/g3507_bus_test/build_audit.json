@@ -1,0 +1,37 @@
+{
+  "data_bytes": 7352,
+  "first": "0x0",
+  "last": "0x1cb7",
+  "initial_sp": "0x20200b78",
+  "reset_vector": "0xd5",
+  "main_flash_only": true,
+  "firmware": "g3507_bus_test v1.1",
+  "target_mcu": "MSPM0G3507",
+  "hex_path": "firmware/g3507_bus_test/Objects/g3507_bus_test.hex",
+  "hex_sha256": "5673f1732bc31e0aea62ab01d0d8572b17a15d2adb2cafb9185880dc447fc008",
+  "bin_sha256": "256f8d1c370b955786f98738e2cac5e71c47095391615304b45d29012e33b839",
+  "hex_bin_exact_match": true,
+  "main_range": "0x00000000..0x00001CB7",
+  "bsl_padded_bytes": 8192,
+  "bsl_crc32": "0xBD722916",
+  "vectors": {
+    "initial_sp": "0x20200B78",
+    "Reset_Handler": "0x000000D5",
+    "SysTick_Handler_slot15": "0x00000371",
+    "UART3_IRQHandler_slot19": "0x00000399",
+    "UART0_IRQHandler_slot31": "0x00000381"
+  },
+  "stack_audit": {
+    "budget_bytes": 2048,
+    "heap_bytes": 0,
+    "main_max_depth": 224,
+    "uart3_isr_max_depth": 56,
+    "uart0_isr_max_depth": 56,
+    "systick_isr_max_depth": 0,
+    "nested_3level_exc_overhead": 108,
+    "worst_case_nested_bytes": 444,
+    "headroom_bytes": 1604,
+    "headroom_percent": 78.3
+  },
+  "hardware_accessed": false
+}

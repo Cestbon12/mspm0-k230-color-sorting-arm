@@ -1,0 +1,20 @@
+来源：用户于 2026-11-18 在聊天中提供的 UniFlash 控制台文本；本文件不是本轮重新操作硬件生成的日志。
+
+[2026/11/18 上午11:23:49] [INFO] CORTEX_M0P: MSPM0G3507(Bootloader)
+[2026/11/18 上午11:23:49] [INFO] CORTEX_M0P: Invoking Bootloader....
+[2026/11/18 上午11:23:50] [ERROR] CORTEX_M0P: Automatic Bootloader invocation failed with response....1
+[2026/11/18 上午11:23:50] [ERROR] CORTEX_M0P: Try manual Bootloader Invocation...
+[2026/11/18 上午11:23:51] [INFO] CORTEX_M0P:
+[2026/11/18 上午11:23:52] [ERROR] CORTEX_M0P: [ACK_ERROR]Unknown ACK value!
+[2026/11/18 上午11:23:52] [INFO] CORTEX_M0P: [80] [01] [00] [19] [B2] [B8] [96] [49]
+[2026/11/18 上午11:23:52] [INFO] CORTEX_M0P: {C7}{00}
+[2026/11/18 上午11:23:52] [ERROR] CORTEX_M0P: [ERROR_MESSAGE]Process is failed!
+[2026/11/18 上午11:24:54] [INFO] CORTEX_M0P: MSPM0G3507(Bootloader)
+[2026/11/18 上午11:24:54] [INFO] CORTEX_M0P: Invoking Bootloader....
+[2026/11/18 上午11:24:55] [ERROR] CORTEX_M0P: Automatic Bootloader invocation failed with response....1
+[2026/11/18 上午11:24:55] [ERROR] CORTEX_M0P: Try manual Bootloader Invocation...
+[2026/11/18 上午11:24:56] [INFO] CORTEX_M0P:
+[2026/11/18 上午11:24:57] [ERROR] CORTEX_M0P: [ACK_ERROR]Unknown ACK value!
+[2026/11/18 上午11:24:57] [INFO] CORTEX_M0P: [80] [01] [00] [19] [B2] [B8] [96] [49]
+[2026/11/18 上午11:24:57] [INFO] CORTEX_M0P: {87}{00}
+[2026/11/18 上午11:24:57] [ERROR] CORTEX_M0P: [ERROR_MESSAGE]Process is failed!

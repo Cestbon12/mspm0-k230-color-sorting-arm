@@ -11,8 +11,8 @@ from media.media import MediaManager
 # ---------- 用户配置 ----------
 WIDTH = 640
 HEIGHT = 480
-USE_LCD = True       # False：只显示到 IDE；确认屏幕为 ST7701 后可改 True
-UART_ENABLED = False # 先验证识别；核对板子接口和 STM32 接线后改 True
+USE_LCD = True       # False：只显示到 IDE；True：K230 屏幕与电脑 CanMV IDE 同步实时显示
+UART_ENABLED = True  # 已与 MSPM0G3507 联调完成，在 CanMV IDE 直接运行即可同步发坐标给主控
 BAUDRATE = 115200
 
 # 亚博官方 K230 视觉模块 USB 旁通信口：UART1，GPIO9=TX、GPIO10=RX。
@@ -21,24 +21,27 @@ TX_PIN = 9
 RX_PIN = 10
 
 # LAB 顺序：(L最小, L最大, A最小, A最大, B最小, B最大)。
-# 以下只是调试起点，不是已对你的木块标定好的参数。
+# 2026-12-10 实机抗顶光反光标定阈值（保留泛白红/绿/蓝检出，同时天然过滤黄/原木/黑/白背景）。
 COLOR_THRESHOLDS = (
-    (15, 95, 20, 127, 5, 127),     # 红：ID 1
-    (15, 95, -90, -12, -10, 90),   # 绿：ID 2
-    (10, 90, -40, 90, -128, -20),  # 蓝：ID 3
+    (10, 82, 22, 72, 10, 52),      # 红：ID 1（保留顶光泛白红块，排除亮黄/原木/白/黑）
+    (10, 90, -64, -10, -2, 48),    # 绿：ID 2（抗强光反光泛白 + 夜间阴影，排除亮黄）
+    (8, 88, -14, 38, -72, -14),    # 蓝：ID 3（抗顶光泛白，排除暖色/原木/白/黑）
 )
 COLOR_NAMES = ("RED", "GREEN", "BLUE")
 DRAW_COLORS = ((255, 0, 0), (0, 255, 0), (0, 128, 255))
-ROI = (0, 0, WIDTH, HEIGHT)  # 按抓取区修改：(左上x, 左上y, 宽, 高)
-MIN_PIXELS = 250            # 实际符合颜色阈值的像素数
-MIN_AREA = 400              # 外接矩形面积
-MIN_FILL_RATIO = 0.35       # 色块像素数 / 外接矩形面积
-MAX_PIXELS = WIDTH * HEIGHT // 2
-STABLE_FRAMES = 5
-STABLE_MS = 250
-MAX_CENTER_DRIFT = 12       # 相对本轮稳定窗口起点的像素位移
+ROI = (12, 95, 528, 380)    # 右沿收至 x=540 屏蔽右侧绿区露边与右下角机臂绿反光(562,467)，保留下沿 y=475 覆盖近边木块
+MIN_PIXELS = 220            # 兼容黄框边缘与抬头远距小目标，同时滤除细碎噪点
+MIN_AREA = 320              # 外接矩形面积
+MIN_FILL_RATIO = 0.28       # 容忍顶面局部高光反光空洞
+MAX_PIXELS = 24000          # 排除大面积背景色块
+SPLIT_DIM_PX = 115          # 单块高点约 65~100 px；超过此尺寸判定为两块紧挨
+LOCK_RADIUS_PX = 180        # 同色多块粘性锁定半径（覆盖高速单步转角位移，防止在两块间来回跳）
+LOCK_HOLD_MS = 1500         # 锁定记忆保持时间（转动期间不丢锁）
+STABLE_FRAMES = 3
+STABLE_MS = 120
+MAX_CENTER_DRIFT = 20       # 相对本轮稳定窗口起点的像素位移（抗机械臂余振，拒绝运动闪影）
 MAX_FRAME_GAP_MS = 500      # 采集长时间停顿后重新积累稳定帧
-SEND_INTERVAL_MS = 100      # 最多 10 次/秒，实际速率取决于识别帧率
+SEND_INTERVAL_MS = 65       # 提速至 ~15 Hz 上报，显著缩短主控对准与扫描等待时间
 WARMUP_MS = 2000
 
 # ---------- 响应速度模式 ----------
@@ -126,34 +129,90 @@ def make_packet(seq, pan, tilt, targets):
     return ("@%s*%02X\r\n" % (body, checksum)).encode("ascii")
 
 
-def detect_all(img):
-    """三色各自独立检测，互不干扰。
+def detect_all(img, locks, now):
+    """三色各自独立检测，带紧挨双块自动拆分 + 粘性居中锁定。
 
-    返回 (per_color, detections)：
-      per_color[i] = (颜色ID, cx, cy, pixels) 或 None
-      detections   = [(index, blob), ...] 供绘制用
-
-    关键改动：每色只跟自己比，取自己像素最大的块，
-    不再跨颜色比较。跨颜色比较的后果是 —— 红蓝木块大小接近时，
-    像素数的正常波动会让"胜出者"每帧在红色和蓝色之间跳变，
-    颜色 ID 一变，稳定计数立刻清零，永远攒不够帧数，
-    屏幕上就一直显示 WAIT: no stable target。
+    解决两个现场核心痛点：
+      1. 两个同色木块挨得很近连成一个大色块时，不再把中心落到两块之间的空隙，
+         而是自动拆成左右/前后两个真实单块中心；
+      2. 视野中出现多块同色木块时，优先粘性锁定上一帧追踪的那一块（首次选离中心 320 最近的一块），
+         不再按像素大小在两块之间来回跳变。
     """
     per_color = [None, None, None]
     detections = []
+    center_x = WIDTH // 2
+    lock_r2 = LOCK_RADIUS_PX * LOCK_RADIUS_PX
+
     for index, threshold in enumerate(COLOR_THRESHOLDS):
         blobs = img.find_blobs([threshold], roi=ROI,
                                pixels_threshold=MIN_PIXELS,
                                area_threshold=MIN_AREA, merge=False)
-        best = None
+        candidates = []
         for blob in blobs:
             pixels = blob.pixels()
-            box_area = blob.w() * blob.h()
+            bw = blob.w()
+            bh = blob.h()
+            box_area = bw * bh
             if pixels > MAX_PIXELS or pixels < MIN_FILL_RATIO * box_area:
                 continue
+            if bw > 165 and bh > 165:
+                continue
             detections.append((index, blob))
-            if best is None or pixels > best[3]:
-                best = (index + 1, blob.cx(), blob.cy(), pixels)
+            if bw > SPLIT_DIM_PX and bw * 100 > bh * 130:
+                half_px = max(MIN_PIXELS, pixels // 2)
+                candidates.append((index + 1, blob.x() + bw // 4, blob.cy(), half_px))
+                candidates.append((index + 1, blob.x() + (3 * bw) // 4, blob.cy(), half_px))
+            elif bh > SPLIT_DIM_PX and bh * 100 > bw * 130:
+                half_px = max(MIN_PIXELS, pixels // 2)
+                candidates.append((index + 1, blob.cx(), blob.y() + bh // 4, half_px))
+                candidates.append((index + 1, blob.cx(), blob.y() + (3 * bh) // 4, half_px))
+            elif bw > SPLIT_DIM_PX and bh > SPLIT_DIM_PX:
+                # 两块对角紧挨：拆 2x2 子区各自找实心块，绝不落到空隙
+                hw = bw // 2
+                hh = bh // 2
+                sub_found = 0
+                for qx, qy in ((blob.x(), blob.y()), (blob.x() + hw, blob.y()),
+                               (blob.x(), blob.y() + hh), (blob.x() + hw, blob.y() + hh)):
+                    sblobs = img.find_blobs([threshold], roi=(qx, qy, hw, hh),
+                                            pixels_threshold=MIN_PIXELS,
+                                            area_threshold=MIN_AREA // 2, merge=False)
+                    if sblobs:
+                        sb = sblobs[0]
+                        for b in sblobs[1:]:
+                            if b.pixels() > sb.pixels():
+                                sb = b
+                        candidates.append((index + 1, sb.cx(), sb.cy(), sb.pixels()))
+                        sub_found += 1
+                if sub_found == 0:
+                    candidates.append((index + 1, blob.cx(), blob.cy(), pixels))
+            else:
+                candidates.append((index + 1, blob.cx(), blob.cy(), pixels))
+
+        best = None
+        if candidates:
+            lk = locks[index]
+            if lk is not None and time.ticks_diff(now, lk[2]) <= LOCK_HOLD_MS:
+                lx, ly = lk[0], lk[1]
+                best_d2 = lock_r2 + 1
+                for cand in candidates:
+                    dx = cand[1] - lx
+                    dy = cand[2] - ly
+                    d2 = dx * dx + dy * dy
+                    if d2 <= lock_r2 and d2 < best_d2:
+                        best_d2 = d2
+                        best = cand
+            if best is None:
+                best_dx = 999999
+                best_cy = -1
+                for cand in candidates:
+                    cdx = abs(cand[1] - center_x)
+                    if cdx < best_dx or (cdx == best_dx and cand[2] > best_cy):
+                        best_dx = cdx
+                        best_cy = cand[2]
+                        best = cand
+            locks[index] = (best[1], best[2], now)
+        elif locks[index] is not None and time.ticks_diff(now, locks[index][2]) > LOCK_HOLD_MS:
+            locks[index] = None
         per_color[index] = best
     return per_color, detections
 
@@ -163,8 +222,9 @@ def main():
     uart = None
     fpioa = None  # 保持引脚配置对象的生命周期
     seq = 0
-    # 三色各一个稳定判定器，互不干扰
+    # 三色各一个稳定判定器 + 粘性追踪锁，互不干扰
     trackers = [StableTarget(), StableTarget(), StableTarget()]
+    locks = [None, None, None]
     try:
         print("Board:", os.uname())
         print("UART_ENABLED:", UART_ENABLED)
@@ -199,9 +259,10 @@ def main():
                 detections = []
                 for t in trackers:
                     t.reset()
+                locks = [None, None, None]
                 stables = [None, None, None]
             else:
-                per_color, detections = detect_all(img)
+                per_color, detections = detect_all(img, locks, now)
                 stables = [trackers[i].update(per_color[i], now) for i in range(3)]
 
             # 多色同时稳定时按 PRIORITY 挑一个上报
@@ -222,12 +283,17 @@ def main():
                 seq = (seq + 1) & 0xFFFF
                 last_send = now
 
+            img.draw_rectangle(ROI, color=(255, 255, 0), thickness=2)
             for index, blob in detections:
                 color = DRAW_COLORS[index]
                 img.draw_rectangle(blob.rect(), color=color, thickness=2)
                 img.draw_cross(blob.cx(), blob.cy(), color=color, thickness=2)
                 img.draw_string_advanced(blob.x(), max(0, blob.y() - 24), 20,
                                          COLOR_NAMES[index], color=color)
+            for i in range(3):
+                if per_color[i] is not None:
+                    img.draw_circle(per_color[i][1], per_color[i][2], 12,
+                                    color=(255, 255, 255), thickness=2)
 
             # 三色各自的实时状态，哪一色卡住了一眼就能看出来
             for i in range(3):

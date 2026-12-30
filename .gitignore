@@ -7,9 +7,8 @@ __pycache__/
 *.log
 *.bin
 
-# ===== 桌面单元测试产物（测试源码在 WorkBuddy 工作区，不入库）=====
-test.exe
-test_verify.exe
+# ===== 桌面单元测试产物（测试源码在 tests/，需要入库）=====
+*.exe
 *.o
 *.obj
 
@@ -20,6 +19,8 @@ test_verify.exe
 **/DebugConfig/
 **/RTE/
 *.uvguix.*
+*.uvoptx
+!firmware/stm32f103/robot_stm32f103.uvoptx
 *.scvd
 *.hex
 *.axf
@@ -33,6 +34,7 @@ test_verify.exe
 *.htm
 *.build_log.htm
 *.sct
+!firmware/keil/robot_mspm0.sct
 JLinkLog.txt
 JLinkSettings.ini
 
@@ -40,3 +42,20 @@ JLinkSettings.ini
 .DS_Store
 Thumbs.db
 desktop.ini
+tools/downloads/
+tools/build/
+tools/python_deps/
+tools/bsl_direct_logs/
+tools/buslinker_logs/
+tools/driver_recovery/
+tools/openocd/
+tools/uniflash/
+tools/uniflash_pb19/
+tools/last_bench_*.json
+tools/serial_monitor*.json
+deliverables/
+experiments/
+AntigravityLauncher/
+*.mp4
+!firmware/g3507_arm_sorter/Objects/g3507_arm_sorter.hex
+!firmware/vendor/mspm0_sdk/manifest_mspm0_sdk_2_11_00_07.html

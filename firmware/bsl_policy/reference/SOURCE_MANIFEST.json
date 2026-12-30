@@ -1,0 +1,47 @@
+{
+  "files": [
+    {
+      "path": "source/ti/driverlib/.meta/NONMAIN.syscfg.js",
+      "file": "NONMAIN.syscfg.js",
+      "url": "https://raw.githubusercontent.com/TexasInstruments/mspm0-sdk/20807db79aa17b49f87ab8ec87f6b6d63ee2cb32/source/ti/driverlib/.meta/NONMAIN.syscfg.js",
+      "sha256": "699b3065e7015cbb5b88e8d85919711996e094e8cbcbeb6e05fc8fbca5cca5e4"
+    },
+    {
+      "path": "source/ti/driverlib/.meta/nonmain/NONMAINMSPM0.syscfg.js",
+      "file": "NONMAINMSPM0.syscfg.js",
+      "url": "https://raw.githubusercontent.com/TexasInstruments/mspm0-sdk/20807db79aa17b49f87ab8ec87f6b6d63ee2cb32/source/ti/driverlib/.meta/nonmain/NONMAINMSPM0.syscfg.js",
+      "sha256": "76b1157d08d2480dd4f939ed9725842b54dcb7061663d5cdcc6e6ed6a3fdac35"
+    },
+    {
+      "path": "source/ti/driverlib/.meta/nonmain/NONMAINOptions.js",
+      "file": "NONMAINOptions.js",
+      "url": "https://raw.githubusercontent.com/TexasInstruments/mspm0-sdk/20807db79aa17b49f87ab8ec87f6b6d63ee2cb32/source/ti/driverlib/.meta/nonmain/NONMAINOptions.js",
+      "sha256": "6cb76116b8fa55520b4c0b3309240d1f1bdcb318c6909df01b05890d2155919b"
+    },
+    {
+      "path": "examples/nortos/LP_MSPM0G3507/driverlib/flashctl_nonmain_memory_write/flashctl_nonmain_memory_write.syscfg",
+      "file": "flashctl_nonmain_memory_write.syscfg",
+      "url": "https://raw.githubusercontent.com/TexasInstruments/mspm0-sdk/20807db79aa17b49f87ab8ec87f6b6d63ee2cb32/examples/nortos/LP_MSPM0G3507/driverlib/flashctl_nonmain_memory_write/flashctl_nonmain_memory_write.syscfg",
+      "sha256": "3d7bcbdad10d28f626aac1683fb02ecb243e48ba44755a60089d92ab4ff8e4c0"
+    },
+    {
+      "path": "source/ti/driverlib/.meta/nonmain/NonMain.c.xdt",
+      "file": "NonMain.c.xdt",
+      "url": "https://raw.githubusercontent.com/TexasInstruments/mspm0-sdk/20807db79aa17b49f87ab8ec87f6b6d63ee2cb32/source/ti/driverlib/.meta/nonmain/NonMain.c.xdt",
+      "sha256": "0ccc574e2b3f040a3d119f1745480856fa90ee396cb30753f4d7cb70e7ea44df"
+    },
+    {
+      "path": "source/ti/driverlib/.meta/nonmain/NonMain.h.xdt",
+      "file": "NonMain.h.xdt",
+      "url": "https://raw.githubusercontent.com/TexasInstruments/mspm0-sdk/20807db79aa17b49f87ab8ec87f6b6d63ee2cb32/source/ti/driverlib/.meta/nonmain/NonMain.h.xdt",
+      "sha256": "3be4cee0a5173c02934c3fecb200ed213ff74a07dd94107a738cf6b82ae7475e"
+    },
+    {
+      "path": "examples/nortos/LP_MSPM0G3507/driverlib/flashctl_nonmain_memory_write/keil/mspm0g3507.sct",
+      "file": "mspm0g3507.sct",
+      "url": "https://raw.githubusercontent.com/TexasInstruments/mspm0-sdk/20807db79aa17b49f87ab8ec87f6b6d63ee2cb32/examples/nortos/LP_MSPM0G3507/driverlib/flashctl_nonmain_memory_write/keil/mspm0g3507.sct",
+      "sha256": "d014d817f90d6251db99fcba0206b2fa4252b59168f1f9003abfa3383fd2ab7a"
+    }
+  ],
+  "commit": "20807db79aa17b49f87ab8ec87f6b6d63ee2cb32"
+}

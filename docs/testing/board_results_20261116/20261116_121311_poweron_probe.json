@@ -1,0 +1,17 @@
+{
+  "passed": false,
+  "attempts": 401,
+  "error": "No CRC-valid BSL device info",
+  "opens": 1,
+  "writes_to_memory": false,
+  "last_port_error": null,
+  "password_sent": false,
+  "commands": [
+    "CONNECTION 0x12",
+    "GET_DEVICE_INFO 0x19"
+  ],
+  "acks": 0,
+  "port": "COM5",
+  "baud": 9600,
+  "timestamp": "2026-11-16T12:11:10.7687481+08:00"
+}

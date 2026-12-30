@@ -1,0 +1,15 @@
+{
+  "port": "COM5",
+  "attempts": 455,
+  "writes_to_memory": false,
+  "last_port_error": "Exception calling \"Open\" with \"0\" argument(s): \"指定不存在的设备。 : 'COM5'.\"",
+  "password_sent": false,
+  "commands": [
+    "CONNECTION 0x12",
+    "GET_DEVICE_INFO 0x19"
+  ],
+  "error": "No CRC-valid BSL device info",
+  "passed": false,
+  "baud": 9600,
+  "timestamp": "2026-11-16T12:07:35.3353768+08:00"
+}

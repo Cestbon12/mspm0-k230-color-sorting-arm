@@ -1,19 +1,19 @@
 /**
   ******************************************************************************
   * @file    k230_protocol.h
-  * @brief   K230 视觉模块 → STM32 通信协议（接收端 + 抓取决策）
-  * @version v1.1
-  * @date    2026-10-28
+  * @brief   K230 视觉模块 → 主控协议（MSPM0 / STM32 / PC 可移植接收器）
+  * @version v1.2
+  * @date    2026-10-29
   *
   * 帧格式（ASCII，115200 8N1）：
   *   @T,seq,pan,tilt,rx,ry,rp,gx,gy,gp,bx,by,bp*XX\r\n
   *
   * 使用三步：
   *   1. main() 里调一次 K230_Init()
-  *   2. USART2_IRQHandler() 里收到字节就调 K230_IRQHandler(byte)
+  *   2. 接收中断里收到字节就调 K230_IRQHandler(byte)
   *   3. 主循环里反复调 K230_Poll(now_ms)，然后 K230_PickTarget() 拿结果
   *
-  * 依赖：stm32f10x.h + 标准库 string.h / stdlib.h
+  * 依赖：stdint.h + 标准库 string.h
   *       不依赖 printf、不依赖浮点
   ******************************************************************************
   */
@@ -21,7 +21,7 @@
 #ifndef __K230_PROTOCOL_H
 #define __K230_PROTOCOL_H
 
-#include "stm32f10x.h"
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -67,6 +67,7 @@ typedef struct {
     uint32_t  last_rx_ms;   /* 最近一次收到合法帧的时刻 */
     uint32_t  frames_ok;    /* 累计合法帧数 */
     uint32_t  frames_bad;   /* 累计被丢弃帧数（校验错/格式错/超长） */
+    uint32_t  rx_dropped;   /* 接收丢字节或硬件错误计数 */
 } K230_Vision;
 
 extern K230_Vision g_vision;
@@ -83,6 +84,7 @@ void K230_Init(void);
  * @note   这个函数只做入队，不解析，执行时间几十个周期，可以放心放中断。
  */
 void K230_IRQHandler(uint8_t byte);
+void K230_RxError(void);
 
 /**
  * @brief  解析缓冲区里的数据。主循环里反复调用，越快越好（建议 5~10ms 一次）。

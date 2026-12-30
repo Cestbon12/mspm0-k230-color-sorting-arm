@@ -1,0 +1,36 @@
+{
+  "archived_at": "2026-11-17T20:37:43.685009+08:00",
+  "description": "Unmodified robot bench v2.1 sources and MAIN HEX/map saved before v2.2 pin migration. Folder date identifies the 2026-11-03 verified baseline, not archive creation date.",
+  "files": [
+    {
+      "source": "firmware/src/main.c",
+      "archive": "src/main.c",
+      "bytes": 7197,
+      "sha256": "a4bffc0de68407ad82be7a2216e8319d681acde2a8397a7644a9a80fbef57847"
+    },
+    {
+      "source": "firmware/src/board_mspm0.c",
+      "archive": "src/board_mspm0.c",
+      "bytes": 7330,
+      "sha256": "0715d747de95c7c14314652568ef57f9c4db957c403b009a74f1eb94275a97c3"
+    },
+    {
+      "source": "firmware/include/app_config.h",
+      "archive": "include/app_config.h",
+      "bytes": 491,
+      "sha256": "700058603d043367a1a01e737fa41b2a39aade57e581f1f0c499017891e0fc1e"
+    },
+    {
+      "source": "firmware/keil/Objects/robot_mspm0.hex",
+      "archive": "keil/Objects/robot_mspm0.hex",
+      "bytes": 45935,
+      "sha256": "ce9a961c87d8072bd5d9ca1b0bbc80120e5738a781326dabd1291ff385fc671d"
+    },
+    {
+      "source": "firmware/keil/Listings/robot_mspm0.map",
+      "archive": "keil/Listings/robot_mspm0.map",
+      "bytes": 138828,
+      "sha256": "b194c1fce5475d4c2f38f597669a0fc6525644d587c40fafcfa774221b3099ba"
+    }
+  ]
+}

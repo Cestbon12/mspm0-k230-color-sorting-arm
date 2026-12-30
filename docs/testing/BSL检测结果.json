@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-11-16T11:53:50.3801249+08:00",
+  "port": "COM5",
+  "baud": 9600,
+  "status": "ERROR",
+  "writes_to_memory": false,
+  "commands": [
+    "CONNECTION 0x12",
+    "GET_DEVICE_INFO 0x19"
+  ],
+  "error": "Exception calling \"Open\" with \"0\" argument(s): \"Could not find file 'COM5'.\""
+}

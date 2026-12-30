@@ -1,0 +1,15 @@
+{
+  "attempts": 484,
+  "password_sent": false,
+  "commands": [
+    "CONNECTION 0x12",
+    "GET_DEVICE_INFO 0x19"
+  ],
+  "passed": false,
+  "timestamp": "2026-11-16T11:58:46.1778385+08:00",
+  "error": "No CRC-valid BSL device info",
+  "last_port_error": "Exception calling \"Open\" with \"0\" argument(s): \"Could not find file 'COM5'.\"",
+  "baud": 9600,
+  "writes_to_memory": false,
+  "port": "COM5"
+}

@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-11-16T11:22:21.5579322+08:00",
+  "port": "COM5",
+  "baud": 115200,
+  "passed": true,
+  "commands_sent": [
+    "PING",
+    "STATUS"
+  ],
+  "failure": null,
+  "transcript": "STATUS ms=281000 online=0 seq=0 target=NONE ok=0 bad=1 drop=2 motion=0 armed=0 bus=0\r\nPONG MSPM0G3507\r\nSTATUS ms=281023 online=0 seq=0 target=NONE ok=0 bad=1 drop=2 motion=0 armed=0 bus=0\r\n"
+}

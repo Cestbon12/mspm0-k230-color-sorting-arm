@@ -1,0 +1,80 @@
+MSPM0G3507 desktop dry-run transcript
+No hardware or serial connection.
+Desktop dry run: same C workflow as Keil; no serial ports or motor drivers loaded.
+DRY RESET state=IDLE color=NONE bin=NONE step=READY ticket=0 fault=NONE
+DRY START state=RUNNING color=RED bin=LEFT step=READY ticket=0 fault=NONE
+DRY STEP 1/7 READY pose=READY ticket=1 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=RED bin=LEFT step=READY ticket=1 fault=NONE
+DRY STEP 2/7 APPROACH pose=APPROACH ticket=2 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=RED bin=LEFT step=APPROACH ticket=2 fault=NONE
+DRY STEP 3/7 GRIP pose=GRIP ticket=3 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=RED bin=LEFT step=GRIP ticket=3 fault=NONE
+DRY STEP 4/7 LIFT pose=LIFT ticket=4 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=RED bin=LEFT step=LIFT ticket=4 fault=NONE
+DRY STEP 5/7 PLACE pose=PLACE_RED ticket=5 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=RED bin=LEFT step=PLACE ticket=5 fault=NONE
+DRY STEP 6/7 RELEASE pose=RELEASE ticket=6 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=RED bin=LEFT step=RELEASE ticket=6 fault=NONE
+DRY STEP 7/7 RETURN pose=READY ticket=7 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=RED bin=LEFT step=RETURN ticket=7 fault=NONE
+DRY DONE state=DONE color=RED bin=LEFT step=RETURN ticket=7 fault=NONE
+DRY RESET state=IDLE color=NONE bin=NONE step=READY ticket=7 fault=NONE
+DRY START state=RUNNING color=GREEN bin=CENTER step=READY ticket=7 fault=NONE
+DRY STEP 1/7 READY pose=READY ticket=8 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=GREEN bin=CENTER step=READY ticket=8 fault=NONE
+DRY STEP 2/7 APPROACH pose=APPROACH ticket=9 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=GREEN bin=CENTER step=APPROACH ticket=9 fault=NONE
+DRY STEP 3/7 GRIP pose=GRIP ticket=10 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=GREEN bin=CENTER step=GRIP ticket=10 fault=NONE
+DRY STEP 4/7 LIFT pose=LIFT ticket=11 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=GREEN bin=CENTER step=LIFT ticket=11 fault=NONE
+DRY STEP 5/7 PLACE pose=PLACE_GREEN ticket=12 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=GREEN bin=CENTER step=PLACE ticket=12 fault=NONE
+DRY STEP 6/7 RELEASE pose=RELEASE ticket=13 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=GREEN bin=CENTER step=RELEASE ticket=13 fault=NONE
+DRY STEP 7/7 RETURN pose=READY ticket=14 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=GREEN bin=CENTER step=RETURN ticket=14 fault=NONE
+DRY DONE state=DONE color=GREEN bin=CENTER step=RETURN ticket=14 fault=NONE
+DRY RESET state=IDLE color=NONE bin=NONE step=READY ticket=14 fault=NONE
+DRY START state=RUNNING color=BLUE bin=RIGHT step=READY ticket=14 fault=NONE
+DRY STEP 1/7 READY pose=READY ticket=15 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=BLUE bin=RIGHT step=READY ticket=15 fault=NONE
+DRY STEP 2/7 APPROACH pose=APPROACH ticket=16 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=BLUE bin=RIGHT step=APPROACH ticket=16 fault=NONE
+DRY STEP 3/7 GRIP pose=GRIP ticket=17 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=BLUE bin=RIGHT step=GRIP ticket=17 fault=NONE
+DRY STEP 4/7 LIFT pose=LIFT ticket=18 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=BLUE bin=RIGHT step=LIFT ticket=18 fault=NONE
+DRY STEP 5/7 PLACE pose=PLACE_BLUE ticket=19 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=BLUE bin=RIGHT step=PLACE ticket=19 fault=NONE
+DRY STEP 6/7 RELEASE pose=RELEASE ticket=20 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=BLUE bin=RIGHT step=RELEASE ticket=20 fault=NONE
+DRY STEP 7/7 RETURN pose=READY ticket=21 [positions UNCALIBRATED; no servo output]
+DRY SIM_ACK state=RUNNING color=BLUE bin=RIGHT step=RETURN ticket=21 fault=NONE
+DRY DONE state=DONE color=BLUE bin=RIGHT step=RETURN ticket=21 fault=NONE
+DRY RESET state=IDLE color=NONE bin=NONE step=READY ticket=21 fault=NONE
+DRY START state=RUNNING color=RED bin=LEFT step=READY ticket=21 fault=NONE
+DRY STEP 1/7 READY pose=READY ticket=22 [positions UNCALIBRATED; no servo output]
+DRY PAUSE state=PAUSED color=RED bin=LEFT step=READY ticket=22 fault=NONE
+DRY RESUME state=RUNNING color=RED bin=LEFT step=READY ticket=22 fault=NONE
+DRY SIM_ACK state=RUNNING color=RED bin=LEFT step=READY ticket=22 fault=NONE
+DRY STEP 2/7 APPROACH pose=APPROACH ticket=23 [positions UNCALIBRATED; no servo output]
+DRY STOP state=ABORTED color=RED bin=LEFT step=APPROACH ticket=23 fault=NONE
+DRY RESET state=IDLE color=NONE bin=NONE step=READY ticket=23 fault=NONE
+DRY START state=RUNNING color=BLUE bin=RIGHT step=READY ticket=23 fault=NONE
+DRY STEP 1/7 READY pose=READY ticket=24 [positions UNCALIBRATED; no servo output]
+DRY FAULT state=FAULT color=BLUE bin=RIGHT step=READY ticket=24 fault=TIMEOUT
+DRY RESET state=IDLE color=NONE bin=NONE step=READY ticket=24 fault=NONE
+JOINT BASE id=1 id_ok=0 dir=0 zero=-1 min=-1 max=-1 max_speed=0 calibrated=0
+JOINT SHOULDER id=2 id_ok=0 dir=0 zero=-1 min=-1 max=-1 max_speed=0 calibrated=0
+JOINT ELBOW id=3 id_ok=0 dir=0 zero=-1 min=-1 max=-1 max_speed=0 calibrated=0
+JOINT GRIPPER id=4 id_ok=0 dir=0 zero=-1 min=-1 max=-1 max_speed=0 calibrated=0
+CONFIG issues=0x3D; -1/0 placeholders are NOT motion targets
+POSE READY mask=15 raw=-1,-1,-1,-1 move_ms=0 calibrated=0 issues=0x7D
+POSE APPROACH mask=7 raw=-1,-1,-1,-1 move_ms=0 calibrated=0 issues=0x7D
+POSE GRIP mask=8 raw=-1,-1,-1,-1 move_ms=0 calibrated=0 issues=0x7D
+POSE LIFT mask=7 raw=-1,-1,-1,-1 move_ms=0 calibrated=0 issues=0x7D
+POSE PLACE_RED mask=7 raw=-1,-1,-1,-1 move_ms=0 calibrated=0 issues=0x7D
+POSE PLACE_GREEN mask=7 raw=-1,-1,-1,-1 move_ms=0 calibrated=0 issues=0x7D
+POSE PLACE_BLUE mask=7 raw=-1,-1,-1,-1 move_ms=0 calibrated=0 issues=0x7D
+POSE RELEASE mask=8 raw=-1,-1,-1,-1 move_ms=0 calibrated=0 issues=0x7D

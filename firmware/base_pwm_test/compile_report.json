@@ -1,0 +1,16 @@
+{
+  "data_bytes": 8936,
+  "first": "0x0",
+  "last": "0x22e7",
+  "initial_sp": "0x20200840",
+  "reset_vector": "0x1ddd",
+  "main_flash_only": true,
+  "firmware_sha256": "15de4814fdad1ad7f9f9427e74ae94b8e738b95eca9f615bd5f03d597300b11f",
+  "build": "0 Error(s), 0 Warning(s); Code=8460 RO=476 RW=0 ZI=2112",
+  "host_tests": "37 control checks PASS",
+  "hardware_tested": false,
+  "serial_accessed": false,
+  "pin": "PB18 TIMA1_CCP1",
+  "startup": "GPIO_LOW; no automatic PWM",
+  "golden_hex_sha256": "ce9a961c87d8072bd5d9ca1b0bbc80120e5738a781326dabd1291ff385fc671d"
+}

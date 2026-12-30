@@ -1,0 +1,39 @@
+{
+  "data_bytes": 23112,
+  "first": "0x0",
+  "last": "0x5a47",
+  "initial_sp": "0x20200e30",
+  "reset_vector": "0xd5",
+  "main_flash_only": true,
+  "firmware": "g3507_arm_sorter v2.17",
+  "target_mcu": "MSPM0G3507",
+  "hex_path": "firmware/g3507_arm_sorter/Objects/g3507_arm_sorter.hex",
+  "hex_sha256": "6bb65560be957379be00801c94930c214bb3f2589f128e9417de459b7a0299c5",
+  "bin_sha256": "c58e547b355782e82b0155a378e580f57a3a5e56addec4eefb68896c436e9b19",
+  "hex_bin_exact_match": true,
+  "main_range": "0x00000000..0x00005A47",
+  "bsl_padded_bytes": 23552,
+  "bsl_crc32": "0x47A5AD6B",
+  "vectors": {
+    "initial_sp": "0x20200E30",
+    "Reset_Handler": "0x000000D5",
+    "SysTick_Handler_slot15": "0x000006B1",
+    "UART3_IRQHandler_slot19": "0x000006F1",
+    "UART1_IRQHandler_slot29": "0x000006D9",
+    "UART0_IRQHandler_slot31": "0x000006C1"
+  },
+  "stack_audit": {
+    "budget_bytes": 2048,
+    "heap_bytes": 0,
+    "main_max_depth": 576,
+    "indirect_i2c_callback_depth": 96,
+    "systick_isr_max_depth": 0,
+    "uart0_or_uart1_isr_max_depth": 56,
+    "uart3_isr_max_depth": 56,
+    "nested_3level_exc_overhead": 108,
+    "worst_case_nested_bytes": 892,
+    "headroom_bytes": 1156,
+    "headroom_percent": 56.4
+  },
+  "hardware_accessed": false
+}

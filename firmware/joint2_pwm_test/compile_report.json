@@ -1,0 +1,22 @@
+{
+  "data_bytes": 8936,
+  "first": "0x0",
+  "last": "0x22e7",
+  "initial_sp": "0x20200840",
+  "reset_vector": "0x1ddd",
+  "main_flash_only": true,
+  "firmware_sha256": "8b3b5128b94aaa6ff5c9b75149ac7fcf8e8c2600f37b939ce89ba04b860abf0a",
+  "build": "0 Error(s), 0 Warning(s); Code=8460 RO=476 RW=0 ZI=2112",
+  "host_tests": "38 control checks PASS (GCC -std=c99 -Wall -Wextra -Werror)",
+  "hardware_tested": false,
+  "serial_accessed": false,
+  "pin": "PB19 PINCM45 PF4 TIMG8_CCP1",
+  "startup": "GPIO_LOW; counter stopped; no automatic PWM",
+  "debug_uart": "UART0 PA10 TX / PA11 RX 115200 8N1",
+  "command": "JOINT2 1450..1550",
+  "lease_ms": 2000,
+  "project": "joint2_pwm_test.uvprojx",
+  "target": "MSPM0G3507_Joint2PWM",
+  "golden_hex_sha256": "ce9a961c87d8072bd5d9ca1b0bbc80120e5738a781326dabd1291ff385fc671d",
+  "base_hex_sha256": "15de4814fdad1ad7f9f9427e74ae94b8e738b95eca9f615bd5f03d597300b11f"
+}
