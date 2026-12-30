@@ -56,6 +56,9 @@ tools/serial_monitor*.json
 deliverables/
 experiments/
 AntigravityLauncher/
+AGENTS.md
+docs/GitHub上传说明.md
+docs/桌面先看我.txt
 *.mp4
 !firmware/g3507_arm_sorter/Objects/g3507_arm_sorter.hex
 !firmware/vendor/mspm0_sdk/manifest_mspm0_sdk_2_11_00_07.html
